@@ -181,9 +181,9 @@ describe("thread links", () => {
     );
   });
 
-  it("keeps a title's brackets and backslashes, escaped", () => {
-    const title = String.raw`[Data] Set up key \ token`;
-    const link = String.raw`[\[Data\] Set up key \\ token](t3-thread://v2/there/t1)`;
+  it("keeps a title's brackets, backslashes and markup characters, escaped", () => {
+    const title = String.raw`[Data] Set up *key* \ token`;
+    const link = String.raw`[\[Data\] Set up \*key\* \\ token](t3-thread://v2/there/t1)`;
     expect(formatThreadLink(ref("there", "t1"), title)).toBe(link);
     expect(threadLinkRefs(link, local)).toEqual([ref("there", "t1")]);
     expect(relabelThreadLinks("<t3-thread://v2/there/t1>", local, () => title)).toBe(link);
@@ -194,6 +194,8 @@ describe("thread links", () => {
     const written = String.raw`[\[Data\] Set up key](t3-thread://v2/there/t1)`;
     expect(relabelThreadLinks(written, local, (_ref, label) => label)).toBe(written);
     expect(relabelThreadLinks(written, local, () => "")).toBe(written);
+    const emphasis = String.raw`[\*draft\* \[Data\]](t3-thread://v2/there/t1)`;
+    expect(relabelThreadLinks(emphasis, local, (_ref, label) => label)).toBe(emphasis);
   });
 });
 
